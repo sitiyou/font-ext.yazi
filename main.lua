@@ -1,4 +1,5 @@
 local TEXT = "ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n1234567890\n!$&*()[]{}"
+local TEXT = "永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭。\n" .. TEXT
 
 local M = {}
 
