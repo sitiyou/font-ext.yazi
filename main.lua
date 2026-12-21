@@ -29,7 +29,7 @@ local function render(job)
 	if not base then return nil, "Yazi cannot cache this font" end
 	-- Separate these previews from Yazi's built-in font cache and other settings.
 	local cache = Url(tostring(base) .. "-font-ext-" .. ya.hash("v2\0" .. table.concat(args, "\0")))
-	if fs.cha(cache) then return cache end
+	if fs.lstat(cache) then return cache end
 
 	local config = os.getenv("YAZI_CONFIG_HOME")
 		or ((os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/yazi")
@@ -44,29 +44,29 @@ local function render(job)
 		-- Scrolling beyond the last face should never create duplicate previews.
 		local last = tonumber(output.stdout)
 		if not last then return nil, "Invalid font collection index" end
-		ya.emit("peek", { last, only_if = job.file.url, upper_bound = true })
+		ya.emit("peek", { last, only_if = job.file.url, scope = job.scope, upper_bound = true })
 		return nil
 	end
 	return cache
 end
 
 function M:peek(job)
-	local start = ya.time()
+	local start = ya.time().unix
 	local cache, err = render(job)
 	if err then
 		return ya.preview_widget(job, ui.Text("font-ext: " .. err):area(job.area):wrap(ui.Wrap.YES))
 	end
 	if not cache then return end
-	ya.sleep(math.max(0, rt.preview.image_delay / 1000 + start - ya.time()))
+	ya.sleep(math.max(0, rt.preview.image_delay / 1000 + start - ya.time().unix))
 	local _, image_err = ya.image_show(cache, job.area)
 	ya.preview_widget(job, image_err)
 end
 
 function M:seek(job)
-	local h = cx.active.current.hovered
+	local h = cx.tab.current.hovered
 	if h and h.url == job.file.url then
 		local step = ya.clamp(-1, job.units, 1)
-		ya.emit("peek", { math.max(0, cx.active.preview.skip + step), only_if = job.file.url })
+		ya.emit("peek", { math.max(0, cx.tab.preview.skip + step), only_if = job.file.url, scope = job.scope })
 	end
 end
 

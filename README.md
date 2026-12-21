@@ -8,12 +8,12 @@ Preview the scripts a font can actually display. This Linux plugin reads the sel
 
 ## Installation
 
-Tested with Yazi 26.9.1. Requires Python 3.10+, Pillow 10+, Fontconfig (`fc-query` and `fc-match`), and a terminal with Yazi image preview support. For scripts that require shaping, use a Pillow build with libraqm. The system sans-serif font draws the labels. The selected font draws the specimens.
+Requires the Yazi nightly APIs for scoped actions, file stats and time. Tested with [yazi-git cc02615c7](https://github.com/sxyazi/yazi/commit/cc02615c7cfba9371273e16b911bfa0776f55a16). Requires Python 3.10+, Pillow 10+, Fontconfig (`fc-query` and `fc-match`), and a terminal with Yazi image preview support. For scripts that require shaping, use a Pillow build with libraqm. The system sans-serif font draws the labels. The selected font draws the specimens.
 
 On Arch Linux run
 
 ```sh
-sudo pacman -S --needed yazi fontconfig python python-pillow
+sudo pacman -S --needed fontconfig python python-pillow
 ya pkg add sitiyou/font-ext
 ```
 
@@ -72,7 +72,7 @@ require("font-ext"):setup {
 - Font family hints such as SC, TC, JP and KR and Fontconfig language tags help rank CJK samples. Multiple regions share glyphs, so this ranking is a heuristic. A sample is only used if the face covers all its characters.
 - The plugin can add `kana` for Japanese, `code` for monospaced fonts and `digits` for short Latin previews. Each has a customizable sample. Nerd Fonts can show private-use icons alongside code. Icon, emoji and subset fonts can show a grid sampled directly from the character map.
 - `max_languages` limits all sections, including icon grids, to 1–10. `font_size` sets the primary size in pixels (24–180). Long samples shrink to fit. Color bitmap fonts use their native strike size.
-- The cache separates faces and display settings. If you change the font libraries, clear stale previews using `yazi --clear-cache`.
+- The cache separates faces and display settings. If you change the font libraries, clear stale previews using `ya cache clear`.
 - The helper runs Python in isolated mode. If your shell uses a different virtual environment, set `python` to the absolute path of an interpreter with Pillow installed. WOFF, WOFF2 and color font support depend on the installed Fontconfig and FreeType builds.
 
 ## Development
